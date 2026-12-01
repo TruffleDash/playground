@@ -17,6 +17,8 @@ Rails.application.routes.draw do
     collection do
       get :user_books
     end
+
+    resource :state, only: :update, module: :books
   end
   resources :users, only: %i[index show destroy update]
 
@@ -30,7 +32,3 @@ Rails.application.routes.draw do
     end
   end
 end
-
-# повторить руты
-# что можно в роутах прописывать
-# как правидьно просписывать пути

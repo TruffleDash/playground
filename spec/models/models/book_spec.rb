@@ -77,5 +77,22 @@ RSpec.describe Book, type: :model do
         expect(book.publish).to be(true)
       end
     end
+    
+    context 'when book is in draft state' do
+      it 'cannot be rejected' do
+        expect(book.may_reject?).to be(false)
+        expect { book.reject }.to raise_error(AASM::InvalidTransition)
+      end
+    end
+
+    context 'when book is published' do
+      it 'cannot be revised' do
+        book.submit_for_review
+        book.publish
+
+        expect(book.may_revise?).to be(false)
+        expect { book.revise }.to raise_error(AASM::InvalidTransition)
+      end
+    end
   end
 end

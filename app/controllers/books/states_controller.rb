@@ -1,3 +1,4 @@
+
 # frozen_string_literal: true
 
 module Books
@@ -8,16 +9,17 @@ module Books
       book = ::Book.find(params[:book_id])
       event = params.require(:event)
 
-      if event == 'submit_for_review'
+      case event
+      when 'submit_for_review'
         authorize! book, to: :submit_for_review?
         book.submit_for_review!
-      elsif event == 'publish'
+      when 'publish'
         authorize! book, to: :publish?
         book.publish!
-      elsif event == 'reject'
+      when 'reject'
         authorize! book, to: :reject?
         book.reject!
-      elsif event == 'revise'
+      when 'revise'
         authorize! book, to: :revise?
         book.revise!
       else
